@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-235136-7939-UniformRecurrenceSquareRootPalindromicLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $u=u_0u_1\\cdots$ be a one-sided infinite word over a finite alphabet $A$. A factor of length $n$ is a contiguous block of $n$ letters beginning at any position. The palindromic length $|w|_{\\mathrm{pal}}$ of a finite word $w$ is the minimum number of nonempty palindromes whose concatenation is $w$, with $|\\varepsilon|_{\\mathrm{pal}}=0$. Define\n$$\\mathrm{PL}_u(n)=\\max\\{\\,|w|_{\\mathrm{pal}} : w\\text{ is a factor of }u\\text{ of length }n\\,\\}.$$\nCall $u$ uniformly recurrent if, for each finite factor $w$ of $u$, there is a length $B$ such that every length-$B$ factor of $u$ contains $w$.\n\nDo there exist a finite alphabet $A$, a uniformly recurrent infinite word $u$ over $A$, and a real constant $c>0$ such that\n$$\\mathrm{PL}_u(n)\\ge c\\sqrt{n}\\qquad\\text{for every integer }n\\ge 0?$$",
+          "title": "Square-root lower bound for a uniformly recurrent word (Ambrož et al., §7(iv))",
+          "value": "The question asks whether factors in a uniformly recurrent word can require at least a square-root number of palindromes at every length."
+        },
+        "zh": {
+          "statement": "设 $u=u_0u_1\\cdots$ 为有限字母表 $A$ 上的单侧无限词。长度为 $n$ 的因子是从任意位置开始的 $n$ 个连续字母。有限词 $w$ 的回文长度 $|w|_{\\mathrm{pal}}$ 是将 $w$ 写成非空回文的拼接所需的最少回文个数，约定 $|\\varepsilon|_{\\mathrm{pal}}=0$。定义\n$$\\mathrm{PL}_u(n)=\\max\\{\\,|w|_{\\mathrm{pal}} : w\\text{ 是 }u\\text{ 的长度为 }n\\text{ 的因子}\\,\\}.$$\n若对 $u$ 的每个有限因子 $w$ 都存在长度 $B$，使得 $u$ 的每个长度为 $B$ 的因子都包含 $w$，则称 $u$ 一致递归。\n\n是否存在有限字母表 $A$、其上的一致递归无限词 $u$ 和实常数 $c>0$，使得\n$$\\mathrm{PL}_u(n)\\ge c\\sqrt{n}\\qquad\\text{对每个整数 }n\\ge 0\\text{ 都成立？}$$",
+          "title": "一致递归词的回文长度平方根下界（Ambrož 等，第 7 节第 (iv) 问）",
+          "value": "这道题考察在同一个一致递归词中，每个长度是否都有因子需要至少平方根量级的回文个数来分解。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Petr Ambrož",
+          "Ondřej Kadlec",
+          "Zuzana Masáková",
+          "Edita Pelantová"
+        ],
+        "locator": "arXiv:1812.00711v2, §7(iv), printed p. 15. See §1, p. 2, and Proposition 14, p. 12.",
+        "path": "README.md",
+        "prior_credit": "The authors' Proposition 14 constructs a rich word with square-root growth. The opening of §7(iv) explicitly records that this word fails uniform recurrence. Frid, Laborde and Peltomäki later record the linear lower bound from bounded palindrome lengths in Remark 2. Their §4.2 gives the primitive substitution, coding and palindrome bound for the Rudin–Shapiro word, which also imply an affirmative answer. The question here follows the final sentence of §7(iv), where the recurrence condition is stated explicitly and the alphabet is finite as in §2.",
+        "revision": "6700e59d3abe0b9382604abd3dfafc27db8ab999",
+        "sha256": "52a129e34d4612f4b9b01b8a1fd55c28ec1dfe01636ad6e38545b9f448eb2233"
+      },
+      "state": "preparing",
+      "target_digest": "dbe333c722785432eb26a93eab80f23bd70b30e2ebcd42a7d803e5a8d93d4fe1"
+    }
+  }
 }
