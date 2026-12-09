@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The length-zero factor and the empty factorization give palindromic length zero. Removing empty pieces preserves every concatenation and cannot raise the minimum. An infinite word requires a nonempty alphabet, which the function ℕ → Fin a enforces.",
+      "clause": "finite-alphabet",
+      "conclusion": "The word and alphabet are shared by all factor lengths.",
+      "definitions": "The word is indexed by the natural numbers over a finite alphabet. Fin a indexes any finite alphabet up to a relabeling that preserves equality, concatenation, reversal and factor occurrences.",
+      "dependencies": "The target and the standalone local proof use Lean 4.35.0 and Mathlib. The proof uses lists, natural modular arithmetic, extrema on natural numbers and the real square root.",
+      "hypotheses": "One function gives a word with one letter at each starting index.",
+      "nonvacuity": "Every word supplies one factor at each length by starting at zero. The period-three word has uniformly recurring factors, and its palindromic length is n at every length n because each nonempty palindrome factor consists of one letter.",
+      "quantifiers": "A single finite alphabet, infinite word and constant are selected before any length is quantified.",
+      "scope_and_credit": "This registration follows the final sentence of arXiv:1812.00711v2 §7(iv). The preceding sentence discusses classes of palindromic uniformly recurrent words. If that context is read as requiring arbitrarily long palindromic factors, the resulting question has a stronger witness condition. Both the period-three construction and the cited Rudin–Shapiro argument have bounded palindrome lengths. The original authors are Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová. Frid, Laborde and Peltomäki give the ingredients for the separate written implication in arXiv:2009.02934v2, Remark 2 and §4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-zero factor and the empty factorization give palindromic length zero. Removing empty pieces preserves every concatenation and cannot raise the minimum. An infinite word requires a nonempty alphabet, which the function ℕ → Fin a enforces.",
+      "clause": "contiguous-factor",
+      "conclusion": "Each list is exactly the corresponding factor of u.",
+      "definitions": "The finite index j runs from zero through n − 1, so u(i+j) lists consecutive letters.",
+      "dependencies": "The target and the standalone local proof use Lean 4.35.0 and Mathlib. The proof uses lists, natural modular arithmetic, extrema on natural numbers and the real square root.",
+      "hypotheses": "Indices lie in ℕ and the infinite word supplies each required letter.",
+      "nonvacuity": "Every word supplies one factor at each length by starting at zero. The period-three word has uniformly recurring factors, and its palindromic length is n at every length n because each nonempty palindrome factor consists of one letter.",
+      "quantifiers": "Every starting position i and natural length n define a finite list.",
+      "scope_and_credit": "This registration follows the final sentence of arXiv:1812.00711v2 §7(iv). The preceding sentence discusses classes of palindromic uniformly recurrent words. If that context is read as requiring arbitrarily long palindromic factors, the resulting question has a stronger witness condition. Both the period-three construction and the cited Rudin–Shapiro argument have bounded palindrome lengths. The original authors are Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová. Frid, Laborde and Peltomäki give the ingredients for the separate written implication in arXiv:2009.02934v2, Remark 2 and §4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-zero factor and the empty factorization give palindromic length zero. Removing empty pieces preserves every concatenation and cannot raise the minimum. An infinite word requires a nonempty alphabet, which the function ℕ → Fin a enforces.",
+      "clause": "palindromic-length",
+      "conclusion": "The nonempty set of attainable counts has a least natural number.",
+      "definitions": "List.Palindrome expresses equality with reverse and List.flatten concatenates the pieces in order.",
+      "dependencies": "The target and the standalone local proof use Lean 4.35.0 and Mathlib. The proof uses lists, natural modular arithmetic, extrema on natural numbers and the real square root.",
+      "hypotheses": "A singleton decomposition is available for every finite word and has one piece per letter.",
+      "nonvacuity": "Every word supplies one factor at each length by starting at zero. The period-three word has uniformly recurring factors, and its palindromic length is n at every length n because each nonempty palindrome factor consists of one letter.",
+      "quantifiers": "The minimum ranges over lengths of all lists of nonempty palindrome pieces.",
+      "scope_and_credit": "This registration follows the final sentence of arXiv:1812.00711v2 §7(iv). The preceding sentence discusses classes of palindromic uniformly recurrent words. If that context is read as requiring arbitrarily long palindromic factors, the resulting question has a stronger witness condition. Both the period-three construction and the cited Rudin–Shapiro argument have bounded palindrome lengths. The original authors are Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová. Frid, Laborde and Peltomäki give the ingredients for the separate written implication in arXiv:2009.02934v2, Remark 2 and §4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-zero factor and the empty factorization give palindromic length zero. Removing empty pieces preserves every concatenation and cannot raise the minimum. An infinite word requires a nonempty alphabet, which the function ℕ → Fin a enforces.",
+      "clause": "length-maximum",
+      "conclusion": "The same maximum as in §1 is attained, including the case n = 0.",
+      "definitions": "Set.range collects all corresponding palindromic lengths, and sSup takes their maximum given the natural bound n.",
+      "dependencies": "The target and the standalone local proof use Lean 4.35.0 and Mathlib. The proof uses lists, natural modular arithmetic, extrema on natural numbers and the real square root.",
+      "hypotheses": "Each factor has length n and admits a decomposition into n singletons.",
+      "nonvacuity": "Every word supplies one factor at each length by starting at zero. The period-three word has uniformly recurring factors, and its palindromic length is n at every length n because each nonempty palindrome factor consists of one letter.",
+      "quantifiers": "The length n is fixed while the starting index runs over all naturals.",
+      "scope_and_credit": "This registration follows the final sentence of arXiv:1812.00711v2 §7(iv). The preceding sentence discusses classes of palindromic uniformly recurrent words. If that context is read as requiring arbitrarily long palindromic factors, the resulting question has a stronger witness condition. Both the period-three construction and the cited Rudin–Shapiro argument have bounded palindrome lengths. The original authors are Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová. Frid, Laborde and Peltomäki give the ingredients for the separate written implication in arXiv:2009.02934v2, Remark 2 and §4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-zero factor and the empty factorization give palindromic length zero. Removing empty pieces preserves every concatenation and cannot raise the minimum. An infinite word requires a nonempty alphabet, which the function ℕ → Fin a enforces.",
+      "clause": "uniform-recurrence",
+      "conclusion": "Every factor of the word occurs uniformly throughout the word.",
+      "definitions": "The two inequalities place a matching copy of the factor inside the length-B window.",
+      "dependencies": "The target and the standalone local proof use Lean 4.35.0 and Mathlib. The proof uses lists, natural modular arithmetic, extrema on natural numbers and the real square root.",
+      "hypotheses": "The recurrence hypothesis quantifies over every starting index and length.",
+      "nonvacuity": "Every word supplies one factor at each length by starting at zero. The period-three word has uniformly recurring factors, and its palindromic length is n at every length n because each nonempty palindrome factor consists of one letter.",
+      "quantifiers": "B may depend on the initial factor, and applies to every window start j.",
+      "scope_and_credit": "This registration follows the final sentence of arXiv:1812.00711v2 §7(iv). The preceding sentence discusses classes of palindromic uniformly recurrent words. If that context is read as requiring arbitrarily long palindromic factors, the resulting question has a stronger witness condition. Both the period-three construction and the cited Rudin–Shapiro argument have bounded palindrome lengths. The original authors are Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová. Frid, Laborde and Peltomäki give the ingredients for the separate written implication in arXiv:2009.02934v2, Remark 2 and §4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-zero factor and the empty factorization give palindromic length zero. Removing empty pieces preserves every concatenation and cannot raise the minimum. An infinite word requires a nonempty alphabet, which the function ℕ → Fin a enforces.",
+      "clause": "square-root-bound",
+      "conclusion": "For all natural n the real cast of the exact-length factor maximum is at least c times the real square root of n.",
+      "definitions": "The square root is real, and the natural maximum is cast to the reals for comparison.",
+      "dependencies": "The target and the standalone local proof use Lean 4.35.0 and Mathlib. The proof uses lists, natural modular arithmetic, extrema on natural numbers and the real square root.",
+      "hypotheses": "Uniform recurrence and positivity are the hypotheses named in the final question and its context.",
+      "nonvacuity": "Every word supplies one factor at each length by starting at zero. The period-three word has uniformly recurring factors, and its palindromic length is n at every length n because each nonempty palindrome factor consists of one letter.",
+      "quantifiers": "One positive constant c and one word u work simultaneously for every natural length.",
+      "scope_and_credit": "This registration follows the final sentence of arXiv:1812.00711v2 §7(iv). The preceding sentence discusses classes of palindromic uniformly recurrent words. If that context is read as requiring arbitrarily long palindromic factors, the resulting question has a stronger witness condition. Both the period-three construction and the cited Rudin–Shapiro argument have bounded palindrome lengths. The original authors are Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová. Frid, Laborde and Peltomäki give the ingredients for the separate written implication in arXiv:2009.02934v2, Remark 2 and §4.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d363191d66de89ff94332868707bf0998089d10c6db0c3a09d12117c0accff1",
+  "repository": "lean4human/L4H-20261208-235136-7939-UniformRecurrenceSquareRootPalindromicLength",
+  "reviewer_operation": "site-review-VgTPs66ECUxecTwAI68hpWiEljtQHEW1WQwtvbbDWmU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final sentence of §7(iv) asks whether a uniformly recurrent infinite word u satisfies PL_u(n) ≥ c√n. Section 1 defines the maximum over all length-n factors and describes a positive constant c in the square-root bound. Section 2 specifies the finite alphabet and the minimum palindromic factorization, including the empty word. Proposition 14 gives the same all-length convention for its rich example, which §7(iv) says fails uniform recurrence. Every nonempty word has palindromic length at least one, so an eventual lower bound of this form would also imply the all-length bound after decreasing c. The frozen manuscript and Target.lean quantify one word and one positive real constant before all lengths. This registration follows the final sentence of arXiv:1812.00711v2 §7(iv). The preceding sentence discusses classes of palindromic uniformly recurrent words. If that context is read as requiring arbitrarily long palindromic factors, the resulting question has a stronger witness condition. Both the period-three construction and the cited Rudin–Shapiro argument have bounded palindrome lengths.",
+  "source_digest": "52a129e34d4612f4b9b01b8a1fd55c28ec1dfe01636ad6e38545b9f448eb2233",
+  "target_id": "proposition"
+}
