@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a one-sided infinite word over a finite alphabet",
+      "id": "finite-alphabet",
+      "lean_fragment": "∃ (a : ℕ) (u : ℕ → Fin a) (c : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A factor of length $n$ is a contiguous block of $n$ letters beginning at any position.",
+      "id": "contiguous-factor",
+      "lean_fragment": "List.ofFn (fun j : Fin n => u (i + j.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is the minimum number of nonempty palindromes whose concatenation is $w$",
+      "id": "palindromic-length",
+      "lean_fragment": "sInf {k : ℕ | ∃ pieces : List (List A),\n    pieces.length = k ∧ pieces.flatten = w ∧\n    ∀ p ∈ pieces, p ≠ [] ∧ List.Palindrome p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathrm{PL}_u(n)=\\max\\{\\,|w|_{\\mathrm{pal}} : w\\text{ is a factor of }u\\text{ of length }n\\,\\}",
+      "id": "length-maximum",
+      "lean_fragment": "sSup (Set.range (fun i : ℕ => akmpPalLength (akmpFactor u i n)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every length-$B$ factor of $u$ contains $w$",
+      "id": "uniform-recurrence",
+      "lean_fragment": "∀ i n : ℕ, ∃ B : ℕ, ∀ j : ℕ, ∃ k : ℕ,\n    j ≤ k ∧ k + n ≤ j + B ∧ akmpFactor u k n = akmpFactor u i n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathrm{PL}_u(n)\\ge c\\sqrt{n}\\qquad\\text{for every integer }n\\ge 0",
+      "id": "square-root-bound",
+      "lean_fragment": "akmpUniformlyRecurrent u ∧ 0 < c ∧\n      ∀ n : ℕ, c * Real.sqrt (n : ℝ) ≤ (akmpMaxFactorPalLength u n : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6700e59d3abe0b9382604abd3dfafc27db8ab999",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition uses the maximum over factors of each exact length and uniformly recurrent words. The period-three word answers the explicit final sentence of §7(iv) with c = 1.",
+      "credit": "Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová posed the question in the fixed preprint and gave a rich word outside uniform recurrence in Proposition 14. Frid, Laborde and Peltomäki's Remark 2 and §4.2 give the ingredients for an affirmative answer via the Rudin–Shapiro word.",
+      "motivation": "Proposition 14 gives square-root growth for a rich word. The closing question asks whether uniform recurrence can accompany a lower bound of this size.",
+      "statement": "Let $u=u_0u_1\\cdots$ be a one-sided infinite word over a finite alphabet $A$. A factor of length $n$ is a contiguous block of $n$ letters beginning at any position. The palindromic length $|w|_{\\mathrm{pal}}$ of a finite word $w$ is the minimum number of nonempty palindromes whose concatenation is $w$, with $|\\varepsilon|_{\\mathrm{pal}}=0$. Define\n$$\\mathrm{PL}_u(n)=\\max\\{\\,|w|_{\\mathrm{pal}} : w\\text{ is a factor of }u\\text{ of length }n\\,\\}.$$\nCall $u$ uniformly recurrent if, for each finite factor $w$ of $u$, there is a length $B$ such that every length-$B$ factor of $u$ contains $w$.\n\nDo there exist a finite alphabet $A$, a uniformly recurrent infinite word $u$ over $A$, and a real constant $c>0$ such that\n$$\\mathrm{PL}_u(n)\\ge c\\sqrt{n}\\qquad\\text{for every integer }n\\ge 0?$$",
+      "title": "Square-root lower bound for a uniformly recurrent word (Ambrož et al., §7(iv))"
+    },
+    "zh": {
+      "contribution": "形式命题对每个长度取全部因子的回文长度最大值，并要求无限词一致递归。三字母周期词以 c = 1 回答了第 7 节第 (iv) 问末句的明述命题。若将前一句理解为还要求存在任意长的回文因子，则需要另证。",
+      "credit": "Petr Ambrož、Ondřej Kadlec、Zuzana Masáková、Edita Pelantová 在固定预印本第 7 节第 (iv) 问提出该问题。Frid、Laborde 和 Peltomäki 的注 2 与第 4.2 节给出了用 Rudin–Shapiro 词导出肯定答案所需的结果。",
+      "motivation": "命题 14 给出一个回文长度达平方根量级的富回文词。结尾第 (iv) 问考察一致递归条件下能否达到这一增长下界。",
+      "statement": "设 $u=u_0u_1\\cdots$ 为有限字母表 $A$ 上的单侧无限词。长度为 $n$ 的因子是从任意位置开始的 $n$ 个连续字母。有限词 $w$ 的回文长度 $|w|_{\\mathrm{pal}}$ 是将 $w$ 写成非空回文的拼接所需的最少回文个数，约定 $|\\varepsilon|_{\\mathrm{pal}}=0$。定义\n$$\\mathrm{PL}_u(n)=\\max\\{\\,|w|_{\\mathrm{pal}} : w\\text{ 是 }u\\text{ 的长度为 }n\\text{ 的因子}\\,\\}.$$\n若对 $u$ 的每个有限因子 $w$ 都存在长度 $B$，使得 $u$ 的每个长度为 $B$ 的因子都包含 $w$，则称 $u$ 一致递归。\n\n是否存在有限字母表 $A$、其上的一致递归无限词 $u$ 和实常数 $c>0$，使得\n$$\\mathrm{PL}_u(n)\\ge c\\sqrt{n}\\qquad\\text{对每个整数 }n\\ge 0\\text{ 都成立？}$$",
+      "title": "一致递归词的回文长度平方根下界（Ambrož 等，第 7 节第 (iv) 问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-235136-7939-UniformRecurrenceSquareRootPalindromicLength",
+  "review_scope": {
+    "boundary_cases": "The length-zero factor and the empty factorization give palindromic length zero. Removing empty pieces preserves every concatenation and cannot raise the minimum. An infinite word requires a nonempty alphabet, which the function ℕ → Fin a enforces.",
+    "correspondence": {
+      "conclusion": "For all natural n the real cast of the exact-length factor maximum is at least c times the real square root of n.",
+      "correspondence": "List.ofFn collects the n consecutive letters starting at i. Flatten gives consecutive pieces. A singleton factorization bounds the infimum by n, which also bounds the nonempty range of factor lengths from above.",
+      "definitions": "A factor has exactly n consecutive letters. Palindromic length minimizes the number of palindrome pieces over concatenations. The maximum runs over all starting indices for the fixed length.",
+      "hypotheses": "For every factor of u there is a natural window length B such that each window of length B contains that factor. The bound uses a single strictly positive real constant c.",
+      "reviewer": "site-review-VgTPs66ECUxecTwAI68hpWiEljtQHEW1WQwtvbbDWmU",
+      "scope": "This registration follows the final sentence of arXiv:1812.00711v2 §7(iv). The preceding sentence discusses classes of palindromic uniformly recurrent words. If that context is read as requiring arbitrarily long palindromic factors, the resulting question has a stronger witness condition. Both the period-three construction and the cited Rudin–Shapiro argument have bounded palindrome lengths.",
+      "source_statement": "The final sentence of §7(iv) in arXiv:1812.00711v2 asks whether a uniformly recurrent infinite word u satisfies PL_u(n) ≥ c√n. The introduction and Proposition 14 supply the single positive constant and natural-number length convention."
+    },
+    "dependencies": "The target and the standalone local proof use Lean 4.35.0 and Mathlib. The proof uses lists, natural modular arithmetic, extrema on natural numbers and the real square root.",
+    "domains": "The word is indexed by the natural numbers over a finite alphabet. Fin a indexes any finite alphabet up to a relabeling that preserves equality, concatenation, reversal and factor occurrences.",
+    "nonvacuity": "Every word supplies one factor at each length by starting at zero. The period-three word has uniformly recurring factors, and its palindromic length is n at every length n because each nonempty palindrome factor consists of one letter.",
+    "preparer": "site-publication-6700e59d3abe0b9382604abd3dfafc27db8ab999",
+    "reviewer": "site-review-VgTPs66ECUxecTwAI68hpWiEljtQHEW1WQwtvbbDWmU",
+    "source_sha256": "52a129e34d4612f4b9b01b8a1fd55c28ec1dfe01636ad6e38545b9f448eb2233",
+    "target_digest": "dbe333c722785432eb26a93eab80f23bd70b30e2ebcd42a7d803e5a8d93d4fe1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Petr Ambrož",
+      "Ondřej Kadlec",
+      "Zuzana Masáková",
+      "Edita Pelantová"
+    ],
+    "locator": "arXiv:1812.00711v2, §7(iv), printed p. 15. See §1, p. 2, and Proposition 14, p. 12.",
+    "path": "README.md",
+    "prior_credit": "The authors' Proposition 14 constructs a rich word with square-root growth. The opening of §7(iv) explicitly records that this word fails uniform recurrence. Frid, Laborde and Peltomäki later record the linear lower bound from bounded palindrome lengths in Remark 2. Their §4.2 gives the primitive substitution, coding and palindrome bound for the Rudin–Shapiro word, which also imply an affirmative answer. The question here follows the final sentence of §7(iv), where the recurrence condition is stated explicitly and the alphabet is finite as in §2.",
+    "revision": "6700e59d3abe0b9382604abd3dfafc27db8ab999",
+    "sha256": "52a129e34d4612f4b9b01b8a1fd55c28ec1dfe01636ad6e38545b9f448eb2233"
+  },
+  "source_digest": "52a129e34d4612f4b9b01b8a1fd55c28ec1dfe01636ad6e38545b9f448eb2233",
+  "sources": {
+    "README.md": {
+      "sha256": "52a129e34d4612f4b9b01b8a1fd55c28ec1dfe01636ad6e38545b9f448eb2233"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The length-n factor of a one-sided infinite word beginning at position i. -/\ndef akmpFactor {A : Type} (u : ℕ → A) (i n : ℕ) : List A :=\n  List.ofFn (fun j : Fin n => u (i + j.val))\n\n/-- Each factor occurs inside every window of some length depending on the factor. -/\ndef akmpUniformlyRecurrent {A : Type} (u : ℕ → A) : Prop :=\n  ∀ i n : ℕ, ∃ B : ℕ, ∀ j : ℕ, ∃ k : ℕ,\n    j ≤ k ∧ k + n ≤ j + B ∧ akmpFactor u k n = akmpFactor u i n\n\n/-- The minimum number of nonempty palindromes whose concatenation is w. -/\nnoncomputable def akmpPalLength {A : Type} (w : List A) : ℕ :=\n  sInf {k : ℕ | ∃ pieces : List (List A),\n    pieces.length = k ∧ pieces.flatten = w ∧\n    ∀ p ∈ pieces, p ≠ [] ∧ List.Palindrome p}\n\n/-- The maximum palindromic length among the length-n factors of u. -/\nnoncomputable def akmpMaxFactorPalLength {A : Type} (u : ℕ → A) (n : ℕ) : ℕ :=\n  sSup (Set.range (fun i : ℕ => akmpPalLength (akmpFactor u i n)))\n\n/-- Ambrož–Kadlec–Masáková–Pelantová, §7(iv), with a single c for all n. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (a : ℕ) (u : ℕ → Fin a) (c : ℝ),\n    akmpUniformlyRecurrent u ∧ 0 < c ∧\n      ∀ n : ℕ, c * Real.sqrt (n : ℝ) ≤ (akmpMaxFactorPalLength u n : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "dbe333c722785432eb26a93eab80f23bd70b30e2ebcd42a7d803e5a8d93d4fe1"
+  },
+  "target_id": "proposition"
+}
